@@ -28,5 +28,5 @@ grep -q "reads: 3" /proc/hello_lab && echo "  ok: state persists in the kernel b
 lsmod | grep -q '^hello_lab' && echo "  ok: listed by lsmod" || { echo "  FAIL: lsmod"; fail=1; }
 sudo rmmod hello_lab
 [ ! -e /proc/hello_lab ] && echo "  ok: unloaded, /proc entry removed" || { echo "  FAIL: /proc entry still there"; fail=1; }
-sudo dmesg | grep -q "hello_lab: unloaded after 4 reads" && echo "  ok: exit function logged to the kernel log" || { echo "  FAIL: dmesg"; fail=1; }
+sudo dmesg | grep -q "hello_lab: unloaded after 3 reads" && echo "  ok: exit function logged to the kernel log" || { echo "  FAIL: dmesg"; fail=1; }
 exit $fail
