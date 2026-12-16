@@ -73,7 +73,7 @@ flowchart LR
 ```
 
 <!-- roadmap:start -->
-Legend: ✅ written · ⏳ coming next — 27 of 40 topics written so far.
+Legend: ✅ written · ⏳ coming next — 28 of 40 topics written so far.
 
 ### Part 1 — Foundations
 
@@ -131,7 +131,7 @@ Legend: ✅ written · ⏳ coming next — 27 of 40 topics written so far.
 
 | # | Topic | Covers | Practical | |
 |---|---|---|---|---|
-| 28 | Booting | firmware and UEFI, bootloaders, kernel start-up, initramfs, systemd | — | ⏳ |
+| 28 | [Booting](topics/28-booting/README.md) | firmware and UEFI, bootloaders, kernel start-up, initramfs, systemd | — | ✅ |
 | 29 | Kernel architecture and modules | kernel structure, kbuild, loadable modules, procfs | HelloModule: a module with a /proc file | ⏳ |
 | 30 | Writing device drivers | character and misc devices, file_operations, the device model | CharDriver: a ring-buffer character device | ⏳ |
 | 31 | The networking stack | sockets, TCP/IP in the kernel, sk_buff, NAPI, XDP | NetLab: TCP and UDP from the socket API down | ⏳ |
