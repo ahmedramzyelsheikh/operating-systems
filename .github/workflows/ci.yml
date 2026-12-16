@@ -14,7 +14,7 @@ jobs:
       - name: Install toolchain and kernel headers
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q build-essential strace "linux-headers-$(uname -r)" || sudo apt-get install -y -q build-essential strace
+          sudo apt-get install -y -q build-essential strace bpftrace "linux-headers-$(uname -r)" || sudo apt-get install -y -q build-essential strace
       - name: Show the environment
         run: uname -a && gcc --version | head -1 && ls -l /dev/kvm || true
       - name: Test

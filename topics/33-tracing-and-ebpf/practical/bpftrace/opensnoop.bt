@@ -1,0 +1,2 @@
+// Show every file opened, with the process and pid: sudo bpftrace opensnoop.bt
+tracepoint:syscalls:sys_enter_openat { printf("%-16s %-6d %s\n", comm, pid, str(args.filename)); }

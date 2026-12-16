@@ -1,0 +1,6 @@
+// Histogram of run-queue latency (time from wakeup to running), the scheduler's view: sudo bpftrace runqlat.bt
+tracepoint:sched:sched_wakeup, tracepoint:sched:sched_wakeup_new { @qtime[args.pid] = nsecs; }
+tracepoint:sched:sched_switch {
+  if (@qtime[args.next_pid]) { @usecs = hist((nsecs - @qtime[args.next_pid]) / 1000); delete(@qtime[args.next_pid]); }
+}
+interval:s:5 { exit(); }
