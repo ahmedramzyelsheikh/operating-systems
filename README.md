@@ -73,7 +73,7 @@ flowchart LR
 ```
 
 <!-- roadmap:start -->
-Legend: ✅ written · ⏳ coming next — 21 of 40 topics written so far.
+Legend: ✅ written · ⏳ coming next — 22 of 40 topics written so far.
 
 ### Part 1 — Foundations
 
@@ -120,7 +120,7 @@ Legend: ✅ written · ⏳ coming next — 21 of 40 topics written so far.
 | # | Topic | Covers | Practical | |
 |---|---|---|---|---|
 | 21 | [I/O devices, interrupts and DMA](topics/21-io-devices-and-interrupts/README.md) | device registers, polling vs interrupts, DMA, the driver model | — | ✅ |
-| 22 | Storage devices, RAID and the block layer | HDDs, SSDs, NVMe, RAID levels, I/O schedulers | RaidSim: RAID 0, 1 and 5 with reconstruction | ⏳ |
+| 22 | [Storage devices, RAID and the block layer](topics/22-storage-devices-and-raid/README.md) | HDDs, SSDs, NVMe, RAID levels, I/O schedulers | RaidSim: RAID 0, 1 and 5 with reconstruction | ✅ |
 | 23 | The file system interface | files, directories, links, permissions, file descriptors | FsTools: stat, ls -l, links and sparse files | ⏳ |
 | 24 | File system implementation | inodes, bitmaps, extents, directories, FUSE | TinyFs: an inode file system on a disk image | ⏳ |
 | 25 | Crash consistency and journaling | fsck, journaling, copy-on-write and log-structured file systems | Journal: write-ahead logging with crash injection | ⏳ |
