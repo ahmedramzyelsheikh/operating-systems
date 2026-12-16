@@ -73,7 +73,7 @@ flowchart LR
 ```
 
 <!-- roadmap:start -->
-Legend: ✅ written · ⏳ coming next — 14 of 40 topics written so far.
+Legend: ✅ written · ⏳ coming next — 15 of 40 topics written so far.
 
 ### Part 1 — Foundations
 
@@ -108,7 +108,7 @@ Legend: ✅ written · ⏳ coming next — 14 of 40 topics written so far.
 
 | # | Topic | Covers | Practical | |
 |---|---|---|---|---|
-| 15 | Address spaces | virtual addresses, process layout, ASLR, /proc/pid/maps | Layout: mapping your own address space | ⏳ |
+| 15 | [Address spaces](topics/15-address-spaces/README.md) | virtual addresses, process layout, ASLR, /proc/pid/maps | Layout: mapping your own address space | ✅ |
 | 16 | Paging and TLBs | page tables, multi-level paging on x86-64, TLBs, shootdowns | PageWalk: a 4-level page-table simulator | ⏳ |
 | 17 | Virtual memory | page faults, demand paging, swapping, replacement, working sets, thrashing | Replacement: FIFO, LRU, Clock, OPT and Belady's anomaly | ⏳ |
 | 18 | Memory allocation | free lists, fragmentation, buddy allocator, slab/SLUB, malloc internals | Allocators: a malloc and a buddy allocator | ⏳ |
