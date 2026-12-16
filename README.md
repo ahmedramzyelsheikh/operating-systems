@@ -73,7 +73,7 @@ flowchart LR
 ```
 
 <!-- roadmap:start -->
-Legend: ✅ written · ⏳ coming next — 18 of 40 topics written so far.
+Legend: ✅ written · ⏳ coming next — 19 of 40 topics written so far.
 
 ### Part 1 — Foundations
 
@@ -112,7 +112,7 @@ Legend: ✅ written · ⏳ coming next — 18 of 40 topics written so far.
 | 16 | [Paging and TLBs](topics/16-paging-and-tlbs/README.md) | page tables, multi-level paging on x86-64, TLBs, shootdowns | PageWalk: a 4-level page-table simulator | ✅ |
 | 17 | [Virtual memory](topics/17-virtual-memory/README.md) | page faults, demand paging, swapping, replacement, working sets, thrashing | Replacement: FIFO, LRU, Clock, OPT and Belady's anomaly | ✅ |
 | 18 | [Memory allocation](topics/18-memory-allocation/README.md) | free lists, fragmentation, buddy allocator, slab/SLUB, malloc internals | Allocators: a malloc and a buddy allocator | ✅ |
-| 19 | mmap, copy-on-write and shared memory | file mappings, MAP_SHARED, copy-on-write after fork | MmapLab: file mappings, sharing, COW faults | ⏳ |
+| 19 | [mmap, copy-on-write and shared memory](topics/19-mmap-and-copy-on-write/README.md) | file mappings, MAP_SHARED, copy-on-write after fork | MmapLab: file mappings, sharing, COW faults | ✅ |
 | 20 | Linux memory management in practice | overcommit, the OOM killer, THP, NUMA, memory cgroups, MGLRU | MemStat: RSS, faults and overcommit observed | ⏳ |
 
 ### Part 5 — Storage and file systems
