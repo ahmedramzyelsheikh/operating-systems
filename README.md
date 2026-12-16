@@ -73,7 +73,7 @@ flowchart LR
 ```
 
 <!-- roadmap:start -->
-Legend: ✅ written · ⏳ coming next — 36 of 40 topics written so far.
+Legend: ✅ written · ⏳ coming next — 37 of 40 topics written so far.
 
 ### Part 1 — Foundations
 
@@ -145,7 +145,7 @@ Legend: ✅ written · ⏳ coming next — 36 of 40 topics written so far.
 |---|---|---|---|---|
 | 35 | [Virtualization and hypervisors](topics/35-virtualization/README.md) | trap-and-emulate, VT-x and AMD-V, EPT, KVM, virtio, microVMs | TinyKvm: a virtual machine with the KVM API | ✅ |
 | 36 | [Containers from scratch](topics/36-containers/README.md) | namespaces, cgroups v2, pivot_root, overlayfs, seccomp | MiniContainer: namespaces and cgroups by hand | ✅ |
-| 37 | Operating system security | permissions, capabilities, ASLR, NX, canaries, seccomp, LSMs, Spectre | Sandbox: seccomp-bpf, Landlock and stack canaries | ⏳ |
+| 37 | [Operating system security](topics/37-os-security/README.md) | permissions, capabilities, ASLR, NX, canaries, seccomp, LSMs, Spectre | Sandbox: seccomp-bpf, Landlock and stack canaries | ✅ |
 | 38 | Real-time and embedded systems | PREEMPT_RT, latency, RTOSes, embedded Linux | Latency: a cyclictest-style latency meter | ⏳ |
 | 39 | Distributed file systems and OS ideas | NFS, AFS, Plan 9, GFS, Ceph | — | ⏳ |
 | 40 | Case studies and the frontier | xv6, Windows NT, XNU, FreeBSD, seL4, unikernels, Rust in Linux | — | ⏳ |
