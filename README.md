@@ -73,7 +73,7 @@ flowchart LR
 ```
 
 <!-- roadmap:start -->
-Legend: ✅ written · ⏳ coming next — 4 of 40 topics written so far.
+Legend: ✅ written · ⏳ coming next — 8 of 40 topics written so far.
 
 ### Part 1 — Foundations
 
@@ -88,10 +88,10 @@ Legend: ✅ written · ⏳ coming next — 4 of 40 topics written so far.
 
 | # | Topic | Covers | Practical | |
 |---|---|---|---|---|
-| 05 | Processes | fork, exec, wait, process states, task_struct | MiniShell: fork/exec/wait, pipes, redirection | ⏳ |
-| 06 | Signals and the process lifecycle | signals, handlers, zombies, orphans, sessions, job control | SignalLab: handlers, reaping, self-pipe, signalfd | ⏳ |
-| 07 | Threads | pthreads, kernel vs user threads, clone, thread-local storage | ThreadLab: pthreads, TLS and a thread made with clone() | ⏳ |
-| 08 | CPU scheduling | FCFS, SJF, RR, MLFQ, lottery and stride, CFS, EEVDF, sched_ext | SchedSim: a simulator with six policies | ⏳ |
+| 05 | [Processes](topics/05-processes/README.md) | fork, exec, wait, process states, task_struct | MiniShell: fork/exec/wait, pipes, redirection | ✅ |
+| 06 | [Signals and the process lifecycle](topics/06-signals-and-process-lifecycle/README.md) | signals, handlers, zombies, orphans, sessions, job control | SignalLab: handlers, reaping, self-pipe, signalfd | ✅ |
+| 07 | [Threads](topics/07-threads/README.md) | pthreads, kernel vs user threads, clone, thread-local storage | ThreadLab: pthreads, TLS and a thread made with clone() | ✅ |
+| 08 | [CPU scheduling](topics/08-cpu-scheduling/README.md) | FCFS, SJF, RR, MLFQ, lottery and stride, CFS, EEVDF, sched_ext | SchedSim: a simulator with six policies | ✅ |
 | 09 | Inter-process communication | pipes, FIFOs, shared memory, message queues, UNIX sockets | IpcLab: a shared-memory ring and descriptor passing | ⏳ |
 
 ### Part 3 — Concurrency
