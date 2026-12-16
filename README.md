@@ -73,7 +73,7 @@ flowchart LR
 ```
 
 <!-- roadmap:start -->
-Legend: ✅ written · ⏳ coming next — 25 of 40 topics written so far.
+Legend: ✅ written · ⏳ coming next — 26 of 40 topics written so far.
 
 ### Part 1 — Foundations
 
@@ -124,7 +124,7 @@ Legend: ✅ written · ⏳ coming next — 25 of 40 topics written so far.
 | 23 | [The file system interface](topics/23-file-system-interface/README.md) | files, directories, links, permissions, file descriptors | FsTools: stat, ls -l, links and sparse files | ✅ |
 | 24 | [File system implementation](topics/24-file-system-implementation/README.md) | inodes, bitmaps, extents, directories, FUSE | TinyFs: an inode file system on a disk image | ✅ |
 | 25 | [Crash consistency and journaling](topics/25-crash-consistency-and-journaling/README.md) | fsck, journaling, copy-on-write and log-structured file systems | Journal: write-ahead logging with crash injection | ✅ |
-| 26 | The page cache and durability | buffered vs direct I/O, writeback, fsync, atomic replace | Durability: fsync, rename and O_DIRECT | ⏳ |
+| 26 | [The page cache and durability](topics/26-page-cache-and-durability/README.md) | buffered vs direct I/O, writeback, fsync, atomic replace | Durability: fsync, rename and O_DIRECT | ✅ |
 | 27 | Event-driven and asynchronous I/O | select, poll, epoll, io_uring | AsyncIo: an epoll server and raw io_uring | ⏳ |
 
 ### Part 6 — Inside the Linux kernel
