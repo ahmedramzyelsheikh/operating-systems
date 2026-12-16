@@ -73,7 +73,7 @@ flowchart LR
 ```
 
 <!-- roadmap:start -->
-Legend: ✅ written · ⏳ coming next — 10 of 40 topics written so far.
+Legend: ✅ written · ⏳ coming next — 11 of 40 topics written so far.
 
 ### Part 1 — Foundations
 
@@ -99,7 +99,7 @@ Legend: ✅ written · ⏳ coming next — 10 of 40 topics written so far.
 | # | Topic | Covers | Practical | |
 |---|---|---|---|---|
 | 10 | [Race conditions and locks](topics/10-locks/README.md) | critical sections, spinlocks, ticket locks, futexes | Locks: TAS, ticket and futex-based mutexes | ✅ |
-| 11 | Condition variables, semaphores and monitors | producer-consumer, readers-writers, monitors | SyncPatterns: bounded buffer, RW lock, semaphores | ⏳ |
+| 11 | [Condition variables, semaphores and monitors](topics/11-condition-variables-and-semaphores/README.md) | producer-consumer, readers-writers, monitors | SyncPatterns: bounded buffer, RW lock, semaphores | ✅ |
 | 12 | Deadlock | the four conditions, prevention, banker's algorithm, detection, lockdep | DeadlockLab: banker's algorithm and a mini lockdep | ⏳ |
 | 13 | Memory models and lock-free programming | C11 atomics, ordering, barriers, RCU, ABA | LockFree: SPSC ring, Treiber stack, litmus tests | ⏳ |
 | 14 | Concurrency bugs and tools | atomicity and order violations, ThreadSanitizer, Helgrind, KCSAN | RaceHunt: bugs caught by ThreadSanitizer | ⏳ |
