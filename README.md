@@ -73,7 +73,7 @@ flowchart LR
 ```
 
 <!-- roadmap:start -->
-Legend: ✅ written · ⏳ coming next — 39 of 40 topics written so far.
+Legend: ✅ written — all 40 topics are complete (35 with a tested practical).
 
 ### Part 1 — Foundations
 
@@ -148,7 +148,7 @@ Legend: ✅ written · ⏳ coming next — 39 of 40 topics written so far.
 | 37 | [Operating system security](topics/37-os-security/README.md) | permissions, capabilities, ASLR, NX, canaries, seccomp, LSMs, Spectre | Sandbox: seccomp-bpf, Landlock and stack canaries | ✅ |
 | 38 | [Real-time and embedded systems](topics/38-real-time-and-embedded/README.md) | PREEMPT_RT, latency, RTOSes, embedded Linux | Latency: a cyclictest-style latency meter | ✅ |
 | 39 | [Distributed file systems and OS ideas](topics/39-distributed-file-systems/README.md) | NFS, AFS, Plan 9, GFS, Ceph | — | ✅ |
-| 40 | Case studies and the frontier | xv6, Windows NT, XNU, FreeBSD, seL4, unikernels, Rust in Linux | — | ⏳ |
+| 40 | [Case studies and the frontier](topics/40-case-studies-and-the-frontier/README.md) | xv6, Windows NT, XNU, FreeBSD, seL4, unikernels, Rust in Linux | — | ✅ |
 <!-- roadmap:end -->
 
 ## Study plans
