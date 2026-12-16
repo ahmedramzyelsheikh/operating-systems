@@ -73,7 +73,7 @@ flowchart LR
 ```
 
 <!-- roadmap:start -->
-Legend: ✅ written · ⏳ coming next — 31 of 40 topics written so far.
+Legend: ✅ written · ⏳ coming next — 32 of 40 topics written so far.
 
 ### Part 1 — Foundations
 
@@ -135,7 +135,7 @@ Legend: ✅ written · ⏳ coming next — 31 of 40 topics written so far.
 | 29 | [Kernel architecture and modules](topics/29-kernel-modules/README.md) | kernel structure, kbuild, loadable modules, procfs | HelloModule: a module with a /proc file | ✅ |
 | 30 | [Writing device drivers](topics/30-device-drivers/README.md) | character and misc devices, file_operations, the device model | CharDriver: a ring-buffer character device | ✅ |
 | 31 | [The networking stack](topics/31-networking-stack/README.md) | sockets, TCP/IP in the kernel, sk_buff, NAPI, XDP | NetLab: TCP and UDP from the socket API down | ✅ |
-| 32 | Linking and loading | ELF, static and dynamic linking, PLT/GOT, ld.so, LD_PRELOAD | ElfLab: a mini readelf, dlopen and interposition | ⏳ |
+| 32 | [Linking and loading](topics/32-linking-and-loading/README.md) | ELF, static and dynamic linking, PLT/GOT, ld.so, LD_PRELOAD | ElfLab: a mini readelf, dlopen and interposition | ✅ |
 | 33 | Tracing and eBPF | ptrace, ftrace, perf, bpftrace, libbpf, CO-RE | MiniStrace: a ptrace system-call tracer | ⏳ |
 | 34 | Performance analysis | the USE method, flame graphs, profiling, off-CPU analysis | UseCheck: a USE-method checker on /proc | ⏳ |
 
