@@ -17,10 +17,12 @@ static ticket_lock ticket;
 static futex_mutex fm;
 static pthread_mutex_t pm = PTHREAD_MUTEX_INITIALIZER;
 static int mode;
+static pthread_barrier_t start_line;          /* all threads start together, so they really overlap */
 
 static void *worker(void *arg)
 {
     (void)arg;
+    pthread_barrier_wait(&start_line);
     for (int i = 0; i < ITERS; i++) {
         switch (mode) {
         case 0: counter++; break;                                             /* load, add, store: racy */
@@ -48,8 +50,10 @@ static long run(int m)
     int n = nthreads(m);
     counter = 0;
     mode = m;
+    pthread_barrier_init(&start_line, NULL, (unsigned)n);
     for (int i = 0; i < n; i++) pthread_create(&t[i], NULL, worker, NULL);
     for (int i = 0; i < n; i++) pthread_join(t[i], NULL);
+    pthread_barrier_destroy(&start_line);
     return counter;
 }
 
@@ -57,6 +61,7 @@ int main(void)
 {
     const long expected = (long)THREADS * ITERS;
     long racy = run(0);
+    for (int attempt = 1; attempt < 10 && racy == expected; attempt++) racy = run(0);   /* a race is likely, not certain */
     printf("  no lock: %ld of %ld increments survived (%.1f%% lost)\n", racy, expected, 100.0 * (expected - racy) / expected);
     if (sysconf(_SC_NPROCESSORS_ONLN) > 1)
         CHECK(racy < expected, "with several CPUs, unsynchronised increments get lost");

@@ -53,14 +53,17 @@ int main(void)
     CHECK(r[1] < r[0] * 3 / 4, "PSS splits shared pages between the two sharers");
     munmap(mem, len);
 
-    /* OOM: an unprivileged process may volunteer as a victim by raising oom_score_adj */
-    long before = read_long("/proc/self/oom_score");
+    /* OOM: an unprivileged process may volunteer as a victim by raising oom_score_adj (never lower it) */
+    long before = read_long("/proc/self/oom_score"), old_adj = read_long("/proc/self/oom_score_adj");
+    long new_adj = old_adj + 300 > 1000 ? 1000 : old_adj + 300;
     FILE *f = fopen("/proc/self/oom_score_adj", "w");
     CHECK(f != NULL, "open oom_score_adj");
-    if (f) { fprintf(f, "500\n"); fclose(f); }
+    if (f) { fprintf(f, "%ld\n", new_adj); fclose(f); }
     long after = read_long("/proc/self/oom_score");
-    printf("  oom_score %ld → %ld after oom_score_adj=500\n", before, after);
-    CHECK(after > before, "a higher adj makes us a more likely OOM victim");
+    printf("  oom_score_adj %ld → %ld, oom_score %ld → %ld\n", old_adj, new_adj, before, after);
+    CHECK_EQ_INT(read_long("/proc/self/oom_score_adj"), new_adj);
+    if (new_adj > old_adj && before < 1000) CHECK(after > before, "a higher adj makes us a more likely OOM victim");
+    else CHECK(after >= before, "the score never goes down when adj rises");
 
     /* THP: a 2 MiB-aligned region with MADV_HUGEPAGE gets huge pages if THP is enabled (always or madvise) */
     FILE *t = fopen("/sys/kernel/mm/transparent_hugepage/enabled", "r");
