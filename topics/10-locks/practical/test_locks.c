@@ -33,13 +33,23 @@ static void *worker(void *arg)
     return NULL;
 }
 
+/* Spinlocks get as many threads as CPUs (at least 2): with more spinners than CPUs, a preempted holder or, for the
+   FIFO ticket lock, a preempted NEXT waiter makes everyone spin through whole time slices. Sleeping locks get 8. */
+static int nthreads(int m)
+{
+    long cpus = sysconf(_SC_NPROCESSORS_ONLN);
+    int spin = (m == 1 || m == 2);
+    return spin ? (int)(cpus < 2 ? 2 : cpus < THREADS ? cpus : THREADS) : THREADS;
+}
+
 static long run(int m)
 {
     pthread_t t[THREADS];
+    int n = nthreads(m);
     counter = 0;
     mode = m;
-    for (int i = 0; i < THREADS; i++) pthread_create(&t[i], NULL, worker, NULL);
-    for (int i = 0; i < THREADS; i++) pthread_join(t[i], NULL);
+    for (int i = 0; i < n; i++) pthread_create(&t[i], NULL, worker, NULL);
+    for (int i = 0; i < n; i++) pthread_join(t[i], NULL);
     return counter;
 }
 
@@ -51,8 +61,8 @@ int main(void)
     if (sysconf(_SC_NPROCESSORS_ONLN) > 1)
         CHECK(racy < expected, "with several CPUs, unsynchronised increments get lost");
 
-    CHECK_EQ_INT(run(1), expected);
-    CHECK_EQ_INT(run(2), expected);
+    CHECK_EQ_INT(run(1), (long)nthreads(1) * ITERS);
+    CHECK_EQ_INT(run(2), (long)nthreads(2) * ITERS);
     CHECK_EQ_INT(run(3), expected);
     CHECK_EQ_INT(run(4), expected);
     printf("  futex mutex slept %ld times under contention\n", atomic_load(&fm.sleeps));

@@ -76,7 +76,11 @@ locks until it moved to **queued spinlocks** (qspinlock, based on MCS locks), wh
 cache line.
 
 **When to spin:** only when the critical section is very short, and the holder is running on another CPU. Spinning
-while the holder is preempted wastes a whole time slice. In user space, pure spinlocks are rarely the right answer.
+while the holder is preempted wastes a whole time slice. With **more spinning threads than CPUs**, it gets
+catastrophic, and worst for the fair ticket lock: the lock must go to the *next* ticket, and if that thread is
+preempted, every other thread spins until the scheduler runs it again. (This repository's CI hit exactly this: 8
+spinning threads on a 4-vCPU runner turned a millisecond test into a hang. The test now uses one spinner per CPU.) In
+user space, pure spinlocks are rarely the right answer.
 
 ## 5. Sleeping locks and the futex
 
