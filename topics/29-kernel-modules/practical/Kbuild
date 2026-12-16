@@ -1,0 +1,2 @@
+# kbuild reads this file (in preference to Makefile) when building in this directory
+obj-m := hello_lab.o
