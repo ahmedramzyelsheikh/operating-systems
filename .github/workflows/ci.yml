@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  labs:
+    name: Build and test every practical on Linux
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install toolchain and kernel headers
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q build-essential strace "linux-headers-$(uname -r)" || sudo apt-get install -y -q build-essential strace
+      - name: Show the environment
+        run: uname -a && gcc --version | head -1 && ls -l /dev/kvm || true
+      - name: Test
+        run: bash scripts/test-labs.sh
+
+  links:
+    name: Check relative links in Markdown
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash scripts/check-links.sh

@@ -1,0 +1,17 @@
+# build output of the practicals
+bin/
+*.o
+*.ko
+*.mod
+*.mod.c
+*.mod.o
+*.order
+*.symvers
+.*.cmd
+.tmp_versions/
+*.img
+*.tmp
+core
+vgcore.*
+.vscode/
+.idea/
