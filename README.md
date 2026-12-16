@@ -73,7 +73,7 @@ flowchart LR
 ```
 
 <!-- roadmap:start -->
-Legend: ✅ written · ⏳ coming next — 29 of 40 topics written so far.
+Legend: ✅ written · ⏳ coming next — 30 of 40 topics written so far.
 
 ### Part 1 — Foundations
 
@@ -133,7 +133,7 @@ Legend: ✅ written · ⏳ coming next — 29 of 40 topics written so far.
 |---|---|---|---|---|
 | 28 | [Booting](topics/28-booting/README.md) | firmware and UEFI, bootloaders, kernel start-up, initramfs, systemd | — | ✅ |
 | 29 | [Kernel architecture and modules](topics/29-kernel-modules/README.md) | kernel structure, kbuild, loadable modules, procfs | HelloModule: a module with a /proc file | ✅ |
-| 30 | Writing device drivers | character and misc devices, file_operations, the device model | CharDriver: a ring-buffer character device | ⏳ |
+| 30 | [Writing device drivers](topics/30-device-drivers/README.md) | character and misc devices, file_operations, the device model | CharDriver: a ring-buffer character device | ✅ |
 | 31 | The networking stack | sockets, TCP/IP in the kernel, sk_buff, NAPI, XDP | NetLab: TCP and UDP from the socket API down | ⏳ |
 | 32 | Linking and loading | ELF, static and dynamic linking, PLT/GOT, ld.so, LD_PRELOAD | ElfLab: a mini readelf, dlopen and interposition | ⏳ |
 | 33 | Tracing and eBPF | ptrace, ftrace, perf, bpftrace, libbpf, CO-RE | MiniStrace: a ptrace system-call tracer | ⏳ |
